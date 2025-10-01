@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprenda Arrays com Jogos</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1c1f26, #2a2f3a);
+    color: #f1f1f1;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #20232a;
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 3px solid #4cafef;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+  .container {
+    max-width: 950px;
+    margin: auto;
+    padding: 1rem;
+  }
+  .card {
+    background: #2e3441;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+    transition: transform 0.2s ease;
+  }
+  .card:hover {
+    transform: scale(1.01);
+  }
+  button {
+    background: #4cafef;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px 5px 0 0;
+    font-weight: bold;
+  }
+  button:hover {
+    background: #2b9cd8;
+  }
+  .game-area {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 2px dashed #888;
+    border-radius: 10px;
+    min-height: 80px;
+    background: #1c1f26;
+  }
+  .draggable {
+    display: inline-block;
+    padding: 10px;
+    margin: 5px;
+    background: #4cafef;
+    border-radius: 5px;
+    cursor: grab;
+    font-weight: bold;
+  }
+  .progress {
+    background: #333;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .progress-bar {
+    background: #4cafef;
+    height: 22px;
+    width: 0;
+    transition: width 0.3s ease;
+  }
+  input {
+    padding: 7px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 5px;
+    width: 90%;
+  }
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 Aprenda Arrays em JavaScript</h1>
+<p>Ganhe XP e avance de nível enquanto aprende!</p>
+</header>
+
+<div class="container">
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Explicação -->
+  <div class="card">
+    <h2>📌 O que é um Array?</h2>
+    <p>Um <b>array</b> é uma estrutura de dados que permite armazenar múltiplos valores em uma única variável. Cada valor é acessado por um <b>índice</b>, que começa no número <b>0</b>.</p>
+    <p><b>Exemplo básico:</b></p>
+    <pre>let frutas = ["maçã", "banana", "laranja"];
+  console.log(frutas[0]); // "maçã"
+  console.log(frutas[2]); // "laranja"</pre>
+  
+    <p><b>Características importantes dos arrays:</b></p>
+    <ul>
+      <li>Podem armazenar diferentes tipos de dados (números, strings, booleanos, objetos, até outros arrays).</li>
+      <li>O índice do array sempre começa em <b>0</b>.</li>
+      <li>Têm propriedades como <b>length</b>, que indica o número de elementos.</li>
+      <li>Possuem diversos métodos úteis, como <b>push()</b>, <b>pop()</b>, <b>shift()</b>, <b>unshift()</b>, <b>slice()</b>, <b>splice()</b>.</li>
+    </ul>
+  
+    <p><b>Exemplo com diferentes tipos de dados:</b></p>
+    <pre>let misto = [42, "texto", true, [1, 2, 3]];
+  console.log(misto[3]); // [1, 2, 3]</pre>
+  
+    <p><b>Alguns métodos úteis:</b></p>
+    <ul>
+      <li><b>push(valor)</b>: adiciona um elemento ao final do array.</li>
+      <li><b>pop()</b>: remove o último elemento.</li>
+      <li><b>shift()</b>: remove o primeiro elemento.</li>
+      <li><b>unshift(valor)</b>: adiciona um elemento no início.</li>
+      <li><b>slice(início, fim)</b>: retorna parte do array sem alterar o original.</li>
+      <li><b>splice(indice, quantidade, itens)</b>: remove/adiciona elementos em posições específicas.</li>
+    </ul>
+  
+    <p><b>Dica:</b> Arrays são muito usados para organizar dados e facilitar iterações com loops como <b>for</b>, <b>forEach</b>, <b>map</b>, entre outros.</p>
+  </div>
+  
+  <!-- Jogo 1 -->
+  <div class="card">
+    <h2>🎲 Jogo 1: Arraste para montar o array</h2>
+    <p>Monte o array correto com as frutas na explicação acima.</p>
+    <div class="game-area" id="dropZone">Arraste aqui: [ ... ]</div>
+    <div>
+      <span class="draggable" draggable="true">"maçã"</span>
+      <span class="draggable" draggable="true">"laranja"</span>
+      <span class="draggable" draggable="true">"banana"</span>
+    </div>
+    <button onclick="checkGame1()">Verificar</button>
+    <button onclick="clearGame1()">Limpar</button>
+    <p id="game1Result"></p>
+  </div>
+
+  <!-- Jogo 2 -->
+  <div class="card">
+    <h2>🎯 Jogo 2: Forca</h2>
+    <p>Tente adivinhar a palavra relacionada a Arrays. Você tem 5 tentativas.</p>
+    <p id="forcaWord"></p>
+    <input type="text" id="forcaGuess" placeholder="Digite uma letra">
+    <button onclick="checkForca()">Verificar</button>
+    <button onclick="resetForca()">Reiniciar Forca</button>
+    <p id="forcaResult"></p>
+    <p>Tentativas restantes: <span id="tentativas"></span></p>
+  </div>
+
+  <!-- Jogo 3 -->
+  <div class="card">
+    <h2>🧩 Jogo 3: Complete o código</h2>
+    <p>Complete as lacunas para que o código funcione corretamente:</p>
+    <pre>
+let frutas = ["maçã", "banana", "laranja"];
+console.log(frutas._____);
+    </pre>
+    <input type="text" id="codeGap" placeholder="Preencha a lacuna">
+    <button onclick="checkGame3()">Verificar</button>
+    <button onclick="document.getElementById('codeGap').value=''">Limpar</button>
+    <p id="game3Result"></p>
+  </div>
+
+  <!-- Jogo 4 -->
+  <div class="card">
+    <h2>🕹️ Jogo 4: Quiz interativo</h2>
+    <div id="quizArea" style="padding:15px; background:#3a3f51; border-radius:8px;"></div>
+    <button id="nextBtn" onclick="nextQuestion()" style="display:none; background:#28a745; color:white; padding:10px 20px; margin-top:10px; border:none; border-radius:5px;">Próxima</button>
+    <p id="game4Result" style="margin-top:10px; font-weight:bold;"></p>
+  </div>
+
+  <!-- Questionário Final -->
+  <div class="card" id="quizFinal" style="display:none;">
+    <h2>📜 Questionário Final</h2>
+    <p>1. Qual propriedade usamos para descobrir o tamanho de um array?</p>
+    <input type="text" id="q1" placeholder="Digite sua resposta">
+    <button onclick="document.getElementById('q1').value=''">Limpar Questão 1</button>
+
+    <p>2. Qual método adiciona um elemento ao final de um array?</p>
+    <input type="text" id="q2" placeholder="Digite sua resposta">
+    <button onclick="document.getElementById('q2').value=''">Limpar Questão 2</button>
+
+    <p>3. Qual método retorna parte de um array sem alterar o original?</p>
+    <input type="text" id="q3" placeholder="Digite sua resposta">
+    <button onclick="document.getElementById('q3').value=''">Limpar Questão 3</button>
+
+    <button onclick="finishQuiz()">Enviar Respostas</button>
+    <button onclick="clearQuiz()">Limpar Tudo</button>
+    <p id="quizResult"></p>
+  </div>
+</div>
+
+<script>
+let xp = 0;
+let jogosCompletos = {jogo1:false,jogo2:false,jogo3:false,jogo4:false};
+function updateProgress() {
+  document.getElementById("progressBar").style.width = xp + "%";
+}
+function verificarSePodeResponderQuiz() {
+  if (jogosCompletos.jogo1 && jogosCompletos.jogo2 && jogosCompletos.jogo3 && jogosCompletos.jogo4) {
+    document.getElementById("quizFinal").style.display = "block";
+  }
+}
+
+// Jogo 1
+const draggables = document.querySelectorAll('.draggable');
+const dropZone = document.getElementById('dropZone');
+let dropItems = [];
+draggables.forEach(item => {
+  item.addEventListener('dragstart', e => {
+    e.dataTransfer.setData('text', e.target.textContent);
+  });
+});
+dropZone.addEventListener('dragover', e => e.preventDefault());
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  const data = e.dataTransfer.getData('text');
+  dropItems.push(data);
+  dropZone.innerText = `[ ${dropItems.join(", ")} ]`;
+});
+function checkGame1() {
+  if (dropItems.join(",") === '"maçã","banana","laranja"') {
+    document.getElementById("game1Result").innerText = "✅ Correto!";
+    xp += 20; updateProgress();
+    jogosCompletos.jogo1 = true; verificarSePodeResponderQuiz();
+  } else {
+    document.getElementById("game1Result").innerText = "❌ Tente novamente.";
+  }
+}
+function clearGame1() {
+  dropItems = [];
+  dropZone.innerText = "Arraste aqui: [ ... ]";
+  document.getElementById("game1Result").innerText = "";
+}
+
+// Jogo 2
+let palavra = "arrays";
+let display = [];
+let tentativas = 5;
+function resetForca() {
+  palavra = "arrays";
+  display = Array(palavra.length).fill("_");
+  tentativas = 5;
+  document.getElementById("forcaWord").innerText = display.join(" ");
+  document.getElementById("tentativas").innerText = tentativas;
+  document.getElementById("forcaResult").innerText = "";
+}
+function checkForca() {
+  let letra = document.getElementById("forcaGuess").value.trim().toLowerCase();
+  document.getElementById("forcaGuess").value = "";
+  if (!letra || letra.length !== 1) return;
+  let acertou = false;
+  for (let i = 0; i < palavra.length; i++) {
+    if (palavra[i] === letra) {
+      display[i] = letra;
+      acertou = true;
+    }
+  }
+  if (!acertou) tentativas--;
+  document.getElementById("forcaWord").innerText = display.join(" ");
+  document.getElementById("tentativas").innerText = tentativas;
+  if (!display.includes("_")) {
+    document.getElementById("forcaResult").innerText = "🏆 Você ganhou!";
+    xp += 20; updateProgress();
+    jogosCompletos.jogo2 = true; verificarSePodeResponderQuiz();
+  } else if (tentativas <= 0) {
+    document.getElementById("forcaResult").innerText = "💀 Você perdeu! Palavra: " + palavra;
+    jogosCompletos.jogo2 = true; verificarSePodeResponderQuiz();
+  }
+}
+resetForca();
+
+// Jogo 3
+function checkGame3() {
+  let ans = document.getElementById("codeGap").value.trim().toLowerCase();
+  if (ans === "length") {
+    document.getElementById("game3Result").innerText = "✅ Correto!";
+    xp += 20; updateProgress();
+    jogosCompletos.jogo3 = true; verificarSePodeResponderQuiz();
+  } else {
+    document.getElementById("game3Result").innerText = "❌ Dica: use .length";
+  }
+}
+
+// Jogo 4
+let perguntas = [
+  {pergunta:"Arrays armazenam:",opcoes:["Valores únicos","Múltiplos valores","Funções","Objetos"],resposta:1},
+  {pergunta:"Qual índice retorna o primeiro elemento?",opcoes:["1","0","-1","10"],resposta:1},
+  {pergunta:"Qual método adiciona um item ao final?",opcoes:["push","pop","shift","unshift"],resposta:0}
+];
+let currentQuestion = 0;
+let score = 0;
+function montarQuiz() { showQuestion(currentQuestion); }
+function showQuestion(index) {
+  let q = perguntas[index];
+  let html = `<div style="background:#242835;padding:10px;border-radius:6px;margin-bottom:10px;">
+                <p style="font-size:18px;font-weight:bold;color:#ffd700;">Pergunta ${index+1}:</p>
+                <p style="font-size:16px;color:#ffffff;">${q.pergunta}</p>
+              </div>`;
+  q.opcoes.forEach((opt,j)=>{
+    html += `<button onclick="checkAnswer(${index},${j})" style="display:block;margin:5px 0;padding:10px;width:100%;background:#4cafef;color:white;border:none;border-radius:5px;font-size:15px;">${opt}</button>`;
+  });
+  document.getElementById("quizArea").innerHTML=html;
+  document.getElementById("game4Result").innerText="";
+  document.getElementById("nextBtn").style.display="none";
+}
+function checkAnswer(index,chosen) {
+  let q = perguntas[index];
+  if(chosen===q.resposta){score++;document.getElementById("game4Result").innerHTML=`<span style="color:lightgreen;font-weight:bold;">✅ Correto!</span>`;}
+  else{document.getElementById("game4Result").innerHTML=`<span style="color:red;font-weight:bold;">❌ Errado! Resposta correta: "${q.opcoes[q.resposta]}"</span>`;}
+  document.getElementById("nextBtn").style.display="inline-block";
+  let buttons=document.querySelectorAll("#quizArea button");
+  buttons.forEach(btn=>btn.disabled=true);
+}
+function nextQuestion() {
+  currentQuestion++;
+  if(currentQuestion<perguntas.length){showQuestion(currentQuestion);}
+  else{
+    document.getElementById("quizArea").innerHTML=`<h3 style="color:#ffd700;">🏆 Quiz finalizado!</h3><p style="color:white;">Você acertou ${score} de ${perguntas.length} perguntas.</p>`;
+    document.getElementById("nextBtn").style.display="none";
+    xp += score*10; updateProgress();
+    jogosCompletos.jogo4=true; verificarSePodeResponderQuiz();
+  }
+}
+montarQuiz();
+
+// Questionário Final
+function finishQuiz() {
+  let q1=document.getElementById("q1").value.trim().toLowerCase();
+  let q2=document.getElementById("q2").value.trim().toLowerCase();
+  let q3=document.getElementById("q3").value.trim().toLowerCase();
+  let scoreQ=0;
+  if(q1.includes("length"))scoreQ++;
+  if(q2.includes("push"))scoreQ++;
+  if(q3.includes("slice"))scoreQ++;
+  if(scoreQ===3){document.getElementById("quizResult").innerHTML="🏆 Parabéns! Você acertou todas as perguntas!";xp+=40;}
+  else{document.getElementById("quizResult").innerHTML=`⚠️ Você acertou ${scoreQ} de 3. Revise o conteúdo e tente novamente.`;}
+  updateProgress();
+}
+function clearQuiz() {
+  document.getElementById("q1").value="";
+  document.getElementById("q2").value="";
+  document.getElementById("q3").value="";
+  document.getElementById("quizResult").innerText="";
+}
+</script>
+</body>
+</html>
